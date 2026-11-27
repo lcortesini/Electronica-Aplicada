@@ -1,0 +1,50 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.88\textwidth,
+    height=9cm,
+    xlabel={$V_{GS}\ [\V]$},
+    ylabel={$\sqrt{I_D}\ [\mA^{1/2}]$},
+    xmin=1.18, xmax=1.43,
+    ymin=0, ymax=2.0,
+    grid=both,
+    grid style={line width=.1pt, draw=gray!30},
+    major grid style={line width=.2pt, draw=gray!50},
+    axis lines=left,
+    legend pos=south east,
+    legend cell align={left},
+    every axis plot/.append style={very thick}
+  ]
+    % Regresion Q4: sqrt(ID) = sqrt(K4/2) * (VGS - Vth4) = sqrt(139.88/2) * (VGS - 1.1930) = 8.363 * (VGS - 1.1930)
+    \addplot[domain=1.1930:1.42, color=blue!80!black, samples=2] {8.3631*(x - 1.1930)};
+    \addlegendentry{Recta Q4 }
+
+    % Regresion Q6: sqrt(ID) = sqrt(153.44/2) * (VGS - 1.2013) = 8.759 * (VGS - 1.2013)
+    \addplot[domain=1.2013:1.42, color=red!80!black, dashed, samples=2] {8.7589*(x - 1.2013)};
+    \addlegendentry{Recta Q6}
+
+    % Puntos medidos Q4
+    \addplot[only marks, mark=*, mark size=2.5pt, color=blue!80!black] coordinates {
+      (1.368, 1.4608)
+      (1.378, 1.5498)
+      (1.390, 1.6498)
+      (1.399, 1.7231)
+      (1.408, 1.7963)
+    };
+    \addlegendentry{Puntos experimentales Q4}
+
+    % Puntos medidos Q6
+    \addplot[only marks, mark=square*, mark size=2.5pt, color=red!80!black] coordinates {
+      (1.366, 1.4353)
+      (1.373, 1.5100)
+      (1.383, 1.5937)
+      (1.389, 1.6492)
+      (1.406, 1.7888)
+    };
+    \addlegendentry{Puntos experimentales Q6}
+
+    % Punto de reposo nominal sqrt(2.5 mA) = 1.5811
+    \addplot[domain=1.18:1.43, color=green!60!black, dotted, line width=1pt] {1.5811};
+    \addlegendentry{$\sqrt{I_{DQ}} = \sqrt{2.5\mA} $}
+
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\chapter{Conclusiones}
+\label{chap:conclusiones}
+
+
+A partir del análisis de los resultados cuantitativos se formulan las siguientes conclusiones técnicas:
+\begin{enumerate}
+  \item Relevancia crítica del apareamiento de transistores: La caracterización de los 11 transistores 2N7000
+    evidenció la notable dispersión inherente a los parámetros electrofísicos ($V_{th}$ entre $1.19\V$ y $1.27\V$, y $K$
+    entre $132.9\mA/\V^2$ y $163.9\mA/\V^2$). La selección metódica del par Q4--Q6 mediante minimización del offset de
+    peor caso ($|V_{os}| \le 0.61\mV$) resultó determinante para obtener un offset estático de salida de apenas $0.48\V$.
+
+  \item Rechazo de modo común y discriminación de señales: La etapa demostró su aptitud diferencial al proveer una
+    ganancia de pequeña señal de $65$ veces ante señales diferenciales ($A_{vd}$), atenuando las perturbaciones en fase
+    con una ganancia de modo común cercana a la unidad ($A_{vcm} = 1.04$). El factor de rechazo resultante
+    $\mathrm{RRMC} = 62.5\text{ veces}$ ($35.92\unit{\decibel}$) reprodujo fielmente el comportamiento teórico
+    ($37.38\unit{\decibel}$), con una desviación de tan solo $-1.46\unit{\decibel}$.
+
+  \item Análisis de la sustitución de $R_S$ por una fuente de corriente activa: En respuesta a la consigna planteada
+    por la cátedra, si se reemplaza el resistor de surtidor $R_S$ por una fuente de corriente activa , se obtienen dos mejoras
+    sustanciales:
+    \begin{itemize}
+      \item En pequeña señal, la resistencia de carga pasa a ser $2 r_{o} \to \infty$. Aplicando el
+        límite en la expresión de ganancia:
+        \begin{equation}
+          \lim_{r_{o} \to \infty} A_{vcm} = \lim_{r_{o} \to \infty} -\frac{g_m R_D}{1 + 2 g_m r_{o}} = 0 \implies \mathrm{RRMC} \to \infty
+        \end{equation}
+
+      \item En corriente continua, una resistencia pasiva demanda una caída de tensión considerable
+        ($V_S - V_{SS} \approx 13.6\V$) para fijar la corriente de $5\mA$, restringiendo severamente el rango dinámico de
+        modo común inferior. Una fuente de corriente activa puede sostener la misma corriente requiriendo únicamente su
+        tensión mínima de cumplimiento ($V_{DS,\mathrm{sat}} \approx 0.3\V \text{ a } 0.5\V$), permitiendo operar con
+        fuentes de alimentación más bajas y extendiendo ampliamente la excursión admisible de la señal de entrada.
+    \end{itemize}
+\end{enumerate}
+

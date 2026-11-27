@@ -1,0 +1,34 @@
+\begin{circuitikz}
+  \ctikzset{tripoles/mos style/arrows}
+  % Alimentacion y riel superior
+  \draw (1.7,4.7) node[vcc]{\SI{12}{\volt}} -- (1.7,4.3);
+  \draw (0,4.3) -- (3.4,4.3);
+  \node[circ] at (1.7,4.3) {};
+
+  % Rama izquierda: 20k + potenciometro de 10k
+  \draw (0,4.3) to[R, l_=\SI{20}{\kilo\ohm}] (0,2.3);
+  \draw (0,2.3) to[pR, l_=\SI{10}{\kilo\ohm}, name=P] (0,0.7) -- (0,0);
+
+  % MOSFET canal N
+  \node[nmos] (M) at (3.4,0 |- P.wiper) {};
+
+  % Cursor del potenciometro -> compuerta
+  \draw (P.wiper) -- (1.3,0 |- P.wiper) coordinate (G) -- (M.gate);
+  \node[above, font=\small] at (1.5,0 |- P.wiper) {0--\SI{4}{\volt}};
+
+  % Voltimetro V1 (compuerta a masa)
+  \draw (G) to[rmeter, t=$V_1$, *-*] (G |- 0,0);
+
+  % Rama derecha: 10 ohm hasta el drenador
+  \draw (3.4,4.3) -- (3.4,4) to[R, l=\SI{10}{\ohm}] (3.4,2.4) -- (M.drain);
+
+  % Voltimetro V2 en paralelo con la resistencia de 10 ohm
+  \draw (3.4,4) to[short, *-] (5.4,4)
+        to[rmeter, t=$V_2$] (5.4,2.4)
+        to[short, -*] (3.4,2.4);
+  \draw[-latex] (5.4,2.4) -- (4.5,2.4);
+
+  % Fuente a masa y riel inferior
+  \draw (M.source) -- (M.source |- 0,0) -- (0,0);
+  \draw (G |- 0,0) -- ++(0,-0.2) node[ground]{};
+\end{circuitikz}

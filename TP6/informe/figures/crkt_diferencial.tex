@@ -1,0 +1,35 @@
+\begin{circuitikz}[scale=0.92, transform shape]
+  % Rieles de alimentacion
+  \draw (0,5.2) node[above] {$V_{DD} = +15\V$} to[short, o-] (0,4.8) coordinate (vdd_bus);
+  \draw (-2,4.8) to[short] (2,4.8);
+
+  % Rama izquierda (M1)
+  \draw (-2.0,4.8) to[R, l={$R_{D1}$}, -*] (-2.0,2.8) coordinate (vd1_node)
+    to[short] (-2.0,2.4) node[nigfetd, anchor=D] (M1) {};
+  \node[left=6pt, above=2pt] at (M1.left) {$M_1$};
+  \draw (vd1_node) to[short, -o] ++(-0.6,0) node[left] {$V_{D1}$};
+
+  % Rama derecha (M2)
+  \draw (2.0,4.8) to[R, l={$R_{D2}$}, -*] (2.0,2.8) coordinate (vd2_node)
+    to[short] (2.0,2.4) node[nigfetd, anchor=D, xscale=-1] (M2) {};
+  \node[right=30pt, above=2pt] at (M2.right) {$M_2$};
+  \draw (vd2_node) to[short, -o] ++(0.6,0) node[right] {$V_{D2}$};
+
+  % Entradas de compuerta con RG a masa
+  \draw (M1.G) to[short, -*] ++(-0.8,0) coordinate (vg1_node)
+    to[short, -o] ++(-0.8,0) node[left] {$V_{G1}$};
+  \draw (vg1_node) to[R, l={$R_{G1}$}] ++(0,-2.0) node[ground] {};
+
+  \draw (M2.G) to[short, -*] ++(0.8,0) coordinate (vg2_node)
+    to[short, -o] ++(0.8,0) node[right] {$V_{G2}$};
+  \draw (vg2_node) to[R, l={$R_{G2}$}] ++(0,-2.0) node[ground] {};
+
+  % Nodo comun de surtidores
+  \draw (M1.S) to[short] (-2.0,0.8) -- (2.0,0.8) to[short] (M2.S);
+  \draw (0,0.8) node[circ] {} coordinate (vs_node)
+    to[short, -o] ++(0,0.5) node[right] {$V_S$};
+
+  % Resistencia de cola RS hacia VSS
+  \draw (vs_node) to[R, l={$R_S$}, *-] (0,-1.4) coordinate (vss_node)
+    to[short, -o] (0,-1.8) node[below] {$V_{SS} = -15\V$};
+\end{circuitikz}

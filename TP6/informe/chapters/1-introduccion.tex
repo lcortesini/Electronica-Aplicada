@@ -1,0 +1,23 @@
+\chapter{Introducción y Objetivos}
+\label{chap:introduccion}
+
+El amplificador diferencial constituye la etapa de entrada por excelencia en el diseño de circuitos integrados
+analógicos y amplificadores operacionales. Su principal virtud reside en su capacidad para amplificar con elevada
+ganancia la diferencia de tensión existente entre sus dos terminales de entrada, rechazando de manera simultánea
+las perturbaciones, ruidos e interferencias inducidas comúnmente en ambas ramas.
+
+En el presente trabajo práctico se proyecta, implementa y evalúa experimentalmente un amplificador diferencial
+discreto basado en un par de transistores MOSFET de enriquecimiento de canal N (modelo 2N7000). A fin de garantizar
+un comportamiento simétrico y minimizar la tensión de offset de continua, la experiencia inicia con el relevamiento
+de 12 transistores y la selección fundamentada de la pareja más homogénea.
+
+\section{Circuito Base y Topología de Polarización}
+
+En la figura~\ref{crkt:diferencial_base} se exhibe el esquema del amplificador diferencial implementado.
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/crkt_diferencial.tex}
+  \caption{Esquema circuital del amplificador diferencial con par MOSFET 2N7000 y fuente simétrica.}
+  \label{crkt:diferencial_base}
+\end{figure}

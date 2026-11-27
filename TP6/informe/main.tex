@@ -1,0 +1,58 @@
+\documentclass[]{informeutn}
+
+% Paquetes adicionales requeridos por la guía y compatibilidad
+\usepackage{csquotes}
+\addbibresource{fuentes.bib}
+\usepackage{listings}
+
+% Definición de unidades adicionales complementarias a informeutn.cls
+\newcommand{\kHz}{\,\unit{\kilo\hertz}}
+\newcommand{\MHz}{\,\unit{\mega\hertz}}
+\newcommand{\pF}{\,\unit{\pico\farad}}
+\newcommand{\Vpp}{\,\mathrm{V}_{\mathrm{pp}}}
+\newcommand{\mVpp}{\,\mathrm{mV}_{\mathrm{pp}}}
+\newcommand{\uApp}{\,\mu\mathrm{A}_{\mathrm{pp}}}
+\newcommand{\mApp}{\,\mathrm{mA}_{\mathrm{pp}}}
+\newcommand{\mS}{\,\unit{\milli\siemens}}
+
+% Configuración del estilo de listados para simulaciones LTspice
+\lstdefinestyle{ltspice}{
+  backgroundcolor=\color{gray!10},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  frame=single,
+  breaklines=true,
+  captionpos=b
+}
+
+% Metadatos y datos de portada
+\materia{Electrónica Aplicada I}
+\titulo{Trabajo Práctico N°6}
+\subtitulo{Amplificador Diferencial MOSFET}
+\comision{3R4}
+\autores{Cortesini Pérez, Luciano Tomás -- 402719 \par
+         Moreyra, Iván Agustín -- 413687 \par
+         Pedregoza, Juan Ignacio -- 408644}
+\fecha{Noviembre de 2026}
+
+\begin{document}
+
+  \maketitle
+  \tableofcontents
+  \setcounter{page}{1}
+  \thispagestyle{plain}
+
+  \input{chapters/1-introduccion.tex}
+  \input{chapters/2-relevamiento_seleccion.tex}
+  \input{chapters/3-diseno_teorico.tex}
+  \input{chapters/5-simulacion.tex}
+  \input{chapters/6-pequena_senal.tex}
+  \input{chapters/7-mediciones_laboratorio.tex}
+  \input{chapters/8-conclusiones.tex}
+
+  % Bibliografía
+  \nocite{*}
+  \printbibliography[heading=bibnumbered, title={Fuentes}]
+
+
+\end{document}

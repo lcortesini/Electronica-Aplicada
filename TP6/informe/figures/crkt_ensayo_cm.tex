@@ -1,0 +1,34 @@
+\begin{circuitikz}[scale=0.82, transform shape]
+  % Rieles de alimentacion
+  \draw (0,4.8) node[above] {$V_{DD}$} to[short, o-*] (0,4.4) coordinate (vdd_bus);
+  \draw (-1.8,4.4) to[short] (1.8,4.4);
+
+  % Rama izquierda (M1)
+  \draw (-1.8,4.4) to[R, l={$R_{D1}$}, *-*] (-1.8,2.6) coordinate (vd1_node)
+    to[short] (-1.8,2.2) node[nigfetd, anchor=D] (M1) {};
+  \node[left=10pt, above=1pt] at (M1.left) {$M_1$};
+  \draw (vd1_node) to[short, -o] ++(-0.6,0) node[left] {$v_o$};
+
+  % Rama derecha (M2)
+  \draw (1.8,4.4) to[R, l={$R_{D2}$}, *-*] (1.8,2.6)
+    to[short] (1.8,2.2) node[nigfetd, anchor=D, xscale=-1] (M2) {};
+  \node[right=10pt, above=1pt] at (M2.right) {$M_2$};
+
+  % Excitacion modo comun: vin conectado a ambas compuertas
+  \draw (M1.G) to[short, -*] ++(-0.6,0) coordinate (vg1_node)
+    to[R, l={$R_G$}] ++(0,-1.8) node[ground] {};
+  \draw (M2.G) to[short, -*] ++(0.6,0) coordinate (vg2_node)
+    to[R, l={$R_G$}] ++(0,-1.8) node[ground] {};
+
+  \draw (vg1_node) to[short] ++(0,1.0) coordinate (link1)
+    to[short] (vg2_node |- link1) to[short] (vg2_node);
+  \draw (link1 -| 0,0) to[sV, l={$v_{icm}$}, *-] ++(0,1.4) node[ground] {};
+
+  % Nodo comun de surtidores
+  \draw (M1.S) to[short] (-1.8,0.7) -- (1.8,0.7) to[short] (M2.S);
+  \draw (0,0.7) node[circ] {} coordinate (vs_node);
+
+  % Resistencia de cola RS hacia VSS
+  \draw (vs_node) to[R, l={$R_S$}, *-*] (0,-1.2)
+    to[short, -o] (0,-1.5) node[below] {$V_{SS}$};
+\end{circuitikz}

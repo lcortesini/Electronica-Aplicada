@@ -1,0 +1,83 @@
+\chapter{Análisis de Pequeña Señal}
+\label{chap:pequena_senal}
+
+En este capítulo se deduce el modelo linealizado de pequeña señal para determinar las ganancias de tensión en modo
+diferencial ($A_{vd}$), modo común ($A_{vcm}$) y la Relación de Rechazo de Modo Común (RRMC).
+
+\section{Transconductancia de Pequeña Señal (\texorpdfstring{$g_m$}{gm})}
+
+La transconductancia del transistor MOSFET en saturación, evaluada en el punto de reposo normalizado
+($I_D = 2.5217\mA$), responde a la derivada de la corriente respecto de $V_{GS}$:
+\begin{equation}
+  g_m = \left. \frac{\partial I_D}{\partial V_{GS}} \right|_Q = K \cdot (V_{GS} - V_{th}) = \sqrt{2 \cdot K \cdot I_D}
+  \label{eq:gm_formula}
+\end{equation}
+
+Evaluando numéricamente:
+\begin{equation}
+  g_m = \sqrt{2 \cdot 146.66027\mA/\V^2 \cdot 2.5217\mA} \approx 27.197\mS
+  \label{eq:gm_evaluado}
+\end{equation}
+
+\section{Ganancia en Modo Diferencial (\texorpdfstring{$A_{vd}$}{Avd})}
+
+Cuando se aplica una tensión diferencial pura $v_{id} = v_{g1} - v_{g2}$ entre compuertas, por condiciones de
+antisimetría el nodo común de surtidores permanece a potencial constante ($v_s = 0$), constituyendo una masa virtual
+incremental. De este modo, la caída sobre cada compuerta es $v_{gs1} = +v_{id}/2$ y $v_{gs2} = -v_{id}/2$.
+
+Para una toma de salida unilateral o simple (\textit{single-ended}) sobre el drenador de M1:
+\begin{equation}
+  v_o = -i_{d1} \cdot R_D = -g_m \cdot v_{gs1} \cdot R_D = -g_m \cdot \frac{v_{id}}{2} \cdot R_D
+\end{equation}
+\begin{equation}
+  A_{vd} = \frac{v_o}{v_{id}} = -\frac{1}{2} \cdot g_m \cdot R_D
+  \label{eq:Avd_formula}
+\end{equation}
+
+Sustituyendo los valores analíticos ($g_m = 27.197\mS$ y $R_D = 6.000\kohm$):
+\begin{equation}
+  A_{vd} = -\frac{1}{2} \cdot (27.197\mS) \cdot (6.000\kohm) = -81.591\text{ [veces]}
+  \label{eq:Avd_calculo}
+\end{equation}
+
+\section{Ganancia en Modo Común (\texorpdfstring{$A_{vcm}$}{Avcm})}
+
+Al excitar ambas compuertas en fase con una misma señal de modo común ($v_{g1} = v_{g2} = v_{icm}$), la corriente total
+que atraviesa la resistencia de surtidor es la suma de las corrientes incrementales ($2 i_d$). Empleando el concepto de
+medio circuito de modo común, cada rama ve una resistencia equivalente de degeneración de surtidor de $2 R_S$:
+\begin{equation}
+  A_{vcm} = \frac{v_o}{v_{icm}} = -\frac{g_m \cdot R_D}{1 + 2 \cdot g_m \cdot R_S}
+  \label{eq:Avcm_formula}
+\end{equation}
+
+Sustituyendo numéricamente:
+\begin{equation}
+  A_{vcm} = -\frac{27.197\mS \cdot 6.000\kohm}{1 + 2 \cdot (27.197\mS) \cdot (2.700\kohm)} = -\frac{163.183}{1 + 146.865} = -\frac{163.183}{147.865} \approx -1.1036\text{ [veces]}
+  \label{eq:Avcm_calculo}
+\end{equation}
+
+Dado que $2 g_m R_S \approx 146.9 \gg 1$, la ganancia de modo común puede aproximarse mediante la relación asintótica:
+\begin{equation}
+  A_{vcm} \approx -\frac{R_D}{2 \cdot R_S} = -\frac{6.000\kohm}{2 \cdot 2.700\kohm} = -\frac{6.0}{5.4} \approx -1.111\text{ [veces]}
+  \label{eq:Avcm_asintotica}
+\end{equation}
+la cual resulta prácticamente independiente de los parámetros del transistor.
+
+\section{Relación de Rechazo de Modo Común (RRMC)}
+
+La figura de mérito primordial del amplificador diferencial es la Relación de Rechazo de Modo Común, definida como el
+cociente entre el módulo de la ganancia diferencial y la ganancia de modo común:
+\begin{equation}
+  \mathrm{RRMC} = \left| \frac{A_{vd}}{A_{vcm}} \right| = \frac{\frac{1}{2} g_m R_D}{\frac{g_m R_D}{1 + 2 g_m R_S}} = \frac{1 + 2 g_m R_S}{2} \approx g_m \cdot R_S
+  \label{eq:RRMC_formula}
+\end{equation}
+
+Evaluando con los valores calculados:
+\begin{equation}
+  \mathrm{RRMC} = \frac{81.591}{1.1036} \approx 73.932\text{ [veces]}
+  \label{eq:RRMC_veces}
+\end{equation}
+\begin{equation}
+  \mathrm{RRMC}_{\unit{\decibel}} = 20 \log_{10}(73.932) \approx 37.38\unit{\decibel}
+  \label{eq:RRMC_db}
+\end{equation}

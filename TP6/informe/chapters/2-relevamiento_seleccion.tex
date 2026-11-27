@@ -1,0 +1,116 @@
+\chapter{Relevamiento Experimental y Selección del Par Diferencial}
+\label{chap:relevamiento_seleccion}
+
+La condición indispensable para el correcto funcionamiento de un par diferencial simétrico es la máxima
+similitud constructiva entre ambos transistores. La disparidad de los parametros de lso MOSFET produce una asimetría
+estática en las corrientes de reposo, desplazando la tensión continua de los drenadores respecto de su valor nominal.d:w
+
+\section{Método de Extracción de Parámetros}
+
+Partiendo de la ecuación del MOSFET en saturación:
+
+\begin{equation}
+  I_D = \frac{K}{2} \cdot (V_{GS} - V_{th})^2
+  \label{eq:shockley_sat}
+\end{equation}
+
+Linealizando mediante la raíz cuadrada de la corriente:
+\begin{equation}
+  \sqrt{I_D} = \sqrt{\frac{K}{2}} \cdot (V_{GS} - V_{th}) = m \cdot V_{GS} + b
+  \label{eq:recta_relevamiento}
+\end{equation}
+donde los parámetros intrínsecos del dispositivo se deducen a partir de la pendiente $m$ y la ordenada $b$:
+\begin{equation}
+  K = 2 \cdot m^2, \qquad V_{th} = -\frac{b}{m} = \frac{|b|}{m}
+  \label{eq:extraccion_k_vth}
+\end{equation}
+
+\section{Circuito y Banco de Ensayos}
+
+En la figura~\ref{crkt:esquema_relevamiento} se muestra el esquematico del circuito implementado para el relevamiento de las curvas,
+mientras que en la figura~\ref{fig:foto_relevamiento} se ilustra el montaje real sobre la protoboard.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \input{figures/crkt_relevamiento.tex}
+    \par\vspace{2cm}
+    \caption{Circuito utilizado para el relevamiento de los MOSFETs.}
+    \label{crkt:esquema_relevamiento}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{pictures/relevamiento_proto.jpg}
+    \caption{Montaje experimental del banco de transistores 2N7000.}
+    \label{fig:foto_relevamiento}
+  \end{subfigure}
+  \caption{Banco y circuito de ensayo empleados para la caracterización de los MOSFETs.}
+  \label{fig:relevamiento_conjunto}
+\end{figure}
+
+Esta configuración nos permite regular la tensión en la compuerta de $0\V$ a $4\V$ variando el potenciómetro.
+Mientras con los voltímetros se registranlos parámetros necesarios para obtener la curva \ref{eq:recta_relevamiento} conociendo el 
+valor de la resistencia $R_D$.
+
+\section{Resultados de la Caracterización}
+
+Se ensayaron 12 ejemplares del modelo 2N7000. El dispositivo N°12 se encontraba averiado de origen (corto circuito endre drenador y surtidor)
+, por lo que se descartó del análisis. Para los 11 transistores operativos restantes se relevaron 5
+puntos de trabajo en saturación y se aplicó regresión lineal por mínimos cuadrados. Los parámetros obtenidos se
+sintetizan en el Cuadro~\ref{tab:resumen_relevamiento}.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    \textbf{Transistor} & $V_{th}\ [\V]$ & $K\ [\mA/\V^2]$ & $R^2$ \\
+    \hline
+    1  & $1.2078$ & $136.0$ & $0.9993$  \\
+    2  & $1.2270$ & $147.8$ & $0.9985$  \\
+    3  & $1.2690$ & $156.5$ & $0.9963$  \\
+    4  & $1.1930$ & $139.9$ & $0.9997$  \\
+    5  & $1.2635$ & $163.9$ & $0.9988$  \\
+    6  & $1.2013$ & $153.4$ & $0.9981$  \\
+    7  & $1.2371$ & $159.6$ & $0.9989$  \\
+    8  & $1.2092$ & $143.1$ & $0.9955$  \\
+    9  & $1.1986$ & $132.9$ & $0.9979$  \\
+    10 & $1.2309$ & $143.5$ & $0.9997$  \\
+    11 & $1.2436$ & $138.4$ & $0.9993$  \\
+    \hline
+  \end{tabular}
+  \caption{Parámetros intrínsecos extraídos para los transistores 2N7000 caracterizados.}
+  \label{tab:resumen_relevamiento}
+\end{table}
+
+\section{Criterio de Selección del Par Diferencial}
+
+Para que un par diferencial posea mínimo offset de salida, la tensión de compuerta necesaria para sostener la corriente de reposo
+de diseño ($I_D = 2.5\mA$) debe ser idéntica en ambos dispositivos:
+
+\begin{equation}
+  V_{os} = V_{GS,i}(I_D) - V_{GS,j}(I_D) = (V_{th,i} - V_{th,j}) + \sqrt{2 I_D} \left( \frac{1}{\sqrt{K_i}} - \frac{1}{\sqrt{K_j}} \right)
+  \label{eq:vos_definicion}
+\end{equation}
+
+De las 55 combinaciones posibles analizadas en la planilla de cálculo, el par constituido por los transistores N°4 y
+N°6 resultó ser el más equilibrado de todo el lote:
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/plot_relevamiento_pares.tex}
+  \caption{Comparación de curvas de transferencia linealizadas para los transistores seleccionados Q4 y Q6.}
+  \label{fig:plot_pares}
+\end{figure}
+
+\begin{itemize}
+  \item Discrepancia en tensión umbral: $\Delta V_{th} = V_{th,4} - V_{th,6} = 1.1930\V - 1.2013\V = -8.27\mV$.
+  \item Compensación por transconductancia: el término $\sqrt{2 I_D}(1/\sqrt{K_4} - 1/\sqrt{K_6}) = +8.54\mV$.
+  \item Tensión de offset nominal a $I_D = 2.5\mA$: $|V_{os}| = 0.27\mV$.
+  \item Tensión de offset en el peor caso ($2.3\mA \le I_D \le 2.7\mA$): $|V_{os}|_{\mathrm{peor}} = 0.61\mV$.
+\end{itemize}
+
+Tal como se aprecia en la figura~\ref{fig:plot_pares}, ambas características de transferencia presentan una
+superposición casi perfecta en la zona de trabajo. En virtud de ello, se seleccionó el par 4-6 como núcleo activo
+del amplificador diferencial.

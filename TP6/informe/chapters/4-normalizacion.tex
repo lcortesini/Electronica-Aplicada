@@ -1,0 +1,89 @@
+\chapter{Normalización de Componentes y Recálculo del Punto Q}
+\label{chap:normalizacion}
+
+Los valores de resistencia calculados en el capítulo precedente ($R_S = 2.724\kohm$ y $R_D = 6.000\kohm$) deben ser
+compatibilizados con los valores disponibles en el laboratorio. Siguiendo las directivas de la cátedra respecto a la
+máxima simetría, se analizaron los componentes comerciales estándar de las series normalizadas E12 y E24.
+
+\section{Selección de Resistores Comerciales}
+
+Para la resistencia de surtidor común $R_S$, el valor más próximo de la serie E12 es:
+\begin{equation}
+  R_S = 2.700\kohm
+  \label{eq:RS_norm}
+\end{equation}
+lo que implica una discrepancia de apenas $-0.87\%$ respecto del óptimo analítico ($2.72365\kohm$).
+
+En cuanto a las resistencias de drenador ($R_{D1}$ y $R_{D2}$), la consigna técnica exige la menor dispersión
+relativa entre ambas ramas ($\Delta R_D \approx 0$) para evitar asimetrías de continua y maximizar el rechazo en
+modo común. Por ello, se ajustaron sendos trimpots multivueltas de precisión al valor nominal exacto:
+\begin{equation}
+  R_{D1} = R_{D2} = 6.000\kohm
+  \label{eq:RD_norm}
+\end{equation}
+
+\section{Recálculo del Punto de Operación con Valores Normalizados}
+
+Al adoptar $R_S = 2.700\kohm$, la corriente de polarización se reajusta ligeramente. Planteando la ecuación de malla
+de surtidor con $V_G = 0\V$:
+\begin{equation}
+  -V_{GS} - 2 \cdot I_D \cdot R_S - V_{SS} = 0
+\end{equation}
+
+Sustituyendo $V_{GS} = V_{th} + \sqrt{2 I_D / K}$ y definiendo el cambio de variable $u = \sqrt{I_D} \ge 0$:
+\begin{equation}
+  2 \cdot R_S \cdot u^2 + \sqrt{\frac{2}{K}} \cdot u + (V_{th} - V_{SS}) = 0
+  \label{eq:cuadratica_u}
+\end{equation}
+
+Reemplazando los valores numéricos ($R_S = 2.7\kohm$, $K = 146.66\mA/\V^2$, $V_{th} = 1.19712\V$, $V_{SS} = -15\V$):
+\begin{equation}
+  5.400 \cdot u^2 + 0.11678 \cdot u - 13.80288 = 0
+\end{equation}
+
+Resolviendo la raíz positiva admisible:
+\begin{equation}
+  u = \sqrt{I_D} = \frac{-0.11678 + \sqrt{(0.11678)^2 - 4 \cdot (5.400) \cdot (-13.80288)}}{2 \cdot 5.400} \approx 0.050216\ \mathrm{A}^{1/2} = 1.58798\ \mathrm{mA}^{1/2}
+\end{equation}
+\begin{equation}
+  I_D = u^2 \approx 2.5217\mA
+  \label{eq:ID_recalculada}
+\end{equation}
+
+A partir de la nueva corriente de reposo se deducen las tensiones nodales:
+\begin{equation}
+  V_{ov} = \sqrt{\frac{2 \cdot 2.5217\mA}{146.66027\mA/\V^2}} \approx 0.1854\V
+\end{equation}
+\begin{equation}
+  V_{GS} = 1.19712\V + 0.1854\V \approx 1.3826\V \implies V_S = -1.3826\V
+\end{equation}
+\begin{equation}
+  V_D = V_{DD} - I_D \cdot R_D = 15.0\V - (2.5217\mA \cdot 6.000\kohm) = 15.0\V - 15.1305\V = -0.1305\V
+\end{equation}
+\begin{equation}
+  V_{DS} = V_D - V_S = -0.1305\V - (-1.3826\V) = 1.2521\V \ge 0.1854\V
+\end{equation}
+
+En el Cuadro~\ref{tab:normalizacion_comparativa} se contrastan los valores del diseño teórico frente a los recálculos
+con valores normalizados.
+
+\begin{table}[!ht]
+  \centering
+  \begin{tabular}{|l|c|c|c|c|}
+    \hline
+    \textbf{Magnitud} & \textbf{Diseño Teórico} & \textbf{Normalizado} & \textbf{Error Absoluto} & \textbf{Error Relativo} \\
+    \hline
+    Resistencia $R_D\ [\kohm]$ & $6.0000$ & $6.000$ & $0.0000$ & $0.00\%$ \\
+    Resistencia $R_S\ [\kohm]$ & $2.7236$ & $2.700$ & $-0.0236$ & $-0.87\%$ \\
+    Corriente de rama $I_D\ [\mA]$ & $2.5000$ & $2.5217$ & $+0.0217$ & $+0.87\%$ \\
+    Tensión de surtidor $V_S\ [\V]$ & $-1.3818$ & $-1.3826$ & $-0.0008$ & $+0.06\%$ \\
+    Tensión de drenador $V_D\ [\V]$ & $0.0000$ & $-0.1305$ & $-0.1305$ & -- \\
+    Tensión $V_{DS}\ [\V]$ & $1.3818$ & $1.2521$ & $-0.1297$ & $-9.39\%$ \\
+    \hline
+  \end{tabular}
+  \caption{Comparación entre el dimensionamiento teórico y los valores normalizados.}
+  \label{tab:normalizacion_comparativa}
+\end{table}
+
+Las variaciones relativas resultan inferiores al $1\%$ en corriente y tensión de surtidor, conservando el transistor
+un margen de saturación de $1.25\V$, plenamente apto para el ensayo experimental.

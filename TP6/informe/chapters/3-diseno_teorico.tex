@@ -1,0 +1,84 @@
+\chapter{Diseño Analítico de la Etapa de Continua (CC)}
+\label{chap:diseno_teorico}
+
+En este capítulo se deduce el dimensionamiento de las resistencias de polarización del par diferencial en reposo,
+fundamentando los valores teóricos a partir de los parámetros promedio extraídos del par seleccionado (Q4 y Q6).
+
+\section{Parámetros de Partida y Especificaciones de Diseño}
+
+Para formular el diseño se promedian los parámetros de los transistores M1 (Q4) y M2 (Q6):
+\begin{equation}
+  K = \frac{K_4 + K_6}{2} = \frac{139.88266 + 153.43788}{2} \approx 146.66027\ \frac{\mA}{\V^2}
+  \label{eq:K_promedio}
+\end{equation}
+\begin{equation}
+  V_{th} = \frac{V_{th,4} + V_{th,6}}{2} = \frac{1.19298 + 1.20125}{2} \approx 1.19712\V
+  \label{eq:Vth_promedio}
+\end{equation}
+
+Las pautas de diseño estipulan las siguientes condiciones:
+\begin{itemize}
+  \item $V_{DD} = +15.0\V$, $V_{SS} = -15.0\V$.
+  \item $I_D = 2.50\mA$.
+  \item $V_D = 0.0\V$.
+  \item $R_{G1} = R_{G2} = 10\kohm$.
+\end{itemize}
+
+Al ser despreciable la corriente estática de compuerta en transistores MOSFET ($I_G \approx 0$), la caída de tensión
+en $R_G$ es nula, fijando con exactitud el potencial continuo de ambas compuertas en reposo:
+\begin{equation}
+  V_{G1} = V_{G2} = 0\V
+  \label{eq:VG_cero}
+\end{equation}
+
+\section{Dimensionamiento de las Resistencias de Polarización}
+
+A partir de la ecuación cuadrática de saturación~\eqref{eq:shockley_sat}, la tensión de sobremarcha
+(\textit{overdrive voltage}) $V_{ov} = V_{GS} - V_{th}$ necesaria para hacer circular $I_D = 2.50\mA$ resulta:
+\begin{equation}
+  V_{ov} = \sqrt{\frac{2 \cdot I_D}{K}} = \sqrt{\frac{2 \cdot 2.50\mA}{146.66027\mA/\V^2}} \approx 0.1846\V
+  \label{eq:Vov_calculo}
+\end{equation}
+
+En consecuencia, la tensión compuerta-surtidor requerida en reposo es:
+\begin{equation}
+  V_{GS} = V_{th} + V_{ov} = 1.19712\V + 0.1846\V \approx 1.3818\V
+  \label{eq:VGS_calculo}
+\end{equation}
+
+Dado que $V_G = 0\V$, el potencial estático del nodo común de surtidores queda establecido en:
+\begin{equation}
+  V_S = V_G - V_{GS} = 0\V - 1.3818\V = -1.3818\V
+  \label{eq:VS_calculo}
+\end{equation}
+
+La resistencia de cola de surtidor ($R_S$) se calcula para evacuar la corriente total $I_{SS} = 2 I_D = 5.0\mA$
+hacia $V_{SS}$:
+\begin{equation}
+  R_S = \frac{V_S - V_{SS}}{2 \cdot I_D} = \frac{-1.38176\V - (-15.0\V)}{5.00\mA} = \frac{13.61824\V}{5.00\mA} \approx 2.72365\kohm
+  \label{eq:RS_calculo}
+\end{equation}
+
+Por su parte, para fijar la tensión estática de drenador en $V_D = 0\V$, la caída sobre cada resistencia de carga
+debe igualar exactamente la tensión de alimentación positiva $V_{DD} = 15\V$:
+\begin{equation}
+  R_D = \frac{V_{DD} - V_D}{I_D} = \frac{15.0\V - 0.0\V}{2.50\mA} = 6.000\kohm
+  \label{eq:RD_calculo}
+\end{equation}
+
+\section{Verificación del Margen de Saturación}
+
+Para verificar que ambos dispositivos se encuentren efectivamente en la zona activa de saturación, se
+evalúa la tensión drenador-surtidor de reposo:
+\begin{equation}
+  V_{DS} = V_D - V_S = 0.0\V - (-1.3818\V) = 1.3818\V
+  \label{eq:VDS_calculo}
+\end{equation}
+
+Comparando con la condición de estrangulamiento de canal:
+\begin{equation}
+  V_{DS} = 1.3818\V \ge V_{ov} = 0.1846\V
+  \label{eq:condicion_sat_verif}
+\end{equation}
+lo cual garantiza la operación en régimen de saturación con un margen de $1.19\V$, siendo este el liminte de 
+excursión de la señal de entrada sin entrar en la zona ohmica.

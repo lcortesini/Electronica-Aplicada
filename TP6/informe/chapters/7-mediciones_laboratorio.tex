@@ -1,0 +1,146 @@
+\chapter{Ensayos y Mediciones de Laboratorio}
+\label{chap:mediciones_laboratorio}
+
+En este capítulo se describen los ensayos experimentales desarrollados sobre el amplificador diferencial montado
+en protoboard, detallando las mediciones de continua, la verificación de las ganancias en alterna y la
+evaluación del factor de rechazo de modo común.
+
+\section{Montaje Físico y Verificación en Continua (CC)}
+
+En la figura~\ref{fig:foto_proto} se presenta el montaje físico del amplificador en la placa de pruebas.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.88\textwidth]{pictures/diferencial_proto.jpg}
+    \caption{Montaje experimental del amplificador diferencial en protoboard.}
+    \label{fig:foto_proto}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.88\textwidth]{pictures/medicion_VD2_dc.jpeg}
+    \caption{Medición multímetro de la tensión continua $V_{D2} = -0.21\V$.}
+    \label{fig:foto_medicion_vd2}
+  \end{subfigure}
+  \caption{Implementación física en protoboard y verificación de continua.}
+  \label{fig:montaje_proto_dc}
+\end{figure}
+
+Se energizó el circuito mediante una fuente dual de laboratorio, registrándose en bornes de alimentación:
+$V_{DD} = +15.13\V$ y $V_{SS} = -15.04\V$. Con ambas compuertas referenciadas a masa a través de resistores
+($V_{G1} = V_{G2} = 0.00\V$), se relevaron con multímetro digital de banco las siguientes tensiones estáticas:
+\begin{itemize}
+  \item Tensión de surtidor común: $V_S = -1.39\V$ (confrontada con los $-1.3826\V$ teóricos, error de apenas $+0.53\%$).
+  \item Tensión de reposo en drenador 1: $V_{D1} = +0.27\V$.
+  \item Tensión de reposo en drenador 2: $V_{D2} = -0.21\V$ (figura~\ref{fig:foto_medicion_vd2}).
+  \item Tensión de offset diferencial de salida: $V_{os,\mathrm{sal}} = V_{D1} - V_{D2} = 0.27\V - (-0.21\V) = +0.48\V$.
+\end{itemize}
+
+El reducido offset estático obtenido confirma la eficacia del apareamiento de los transistores Q4 y Q6, preservando
+el punto de trabajo centrado muy próximo a $0\V$.
+
+\section{Ensayo en Modo Diferencial (\texorpdfstring{$A_{vd}$}{Avd})}
+
+En la figura~\ref{crkt:ensayo_dif_esq} se expone el conexionado de ensayo para el modo diferencial.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/ensayo_diferencial.png}
+  \caption{Esquema de conexionado para la medición de la ganancia en modo diferencial.}
+  \label{crkt:ensayo_dif_esq}
+\end{figure}
+
+Se inyectó mediante un generador de funciones una señal senoidal pura de $f = 1\kHz$ con amplitud reducida
+$v_{in} = 20\mVpp$ en la compuerta de M1, manteniendo la compuerta de M2 conectada a masa a través de $R_G$.
+En la figura~\ref{fig:osc_dif_in} se observa la lectura en el osciloscopio analógico PINTEK PS-200 de la señal de
+entrada ($20\mV/\mathrm{div}$, 1 división pico a pico), y en la figura~\ref{fig:osc_dif_out} se exhibe la señal
+de salida $v_o$ en el drenador de M1 ($0.5\V/\mathrm{div}$, 2.6 divisiones pico a pico):
+\begin{equation}
+  v_{in} = 20\mVpp, \qquad v_o = 1.30\Vpp
+\end{equation}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{pictures/diferencial_vg.jpeg}
+    \caption{Señal de entrada diferencial $v_{in} = 20\mVpp$ ($1\kHz$).}
+    \label{fig:osc_dif_in}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{pictures/diferencial_vd.jpeg}
+    \caption{Tensión de salida amplificada $v_o = 1.30\Vpp$ ($1\kHz$).}
+    \label{fig:osc_dif_out}
+  \end{subfigure}
+  \caption{Oscilogramas del ensayo en modo diferencial.}
+  \label{fig:osc_modo_dif}
+\end{figure}
+
+La ganancia diferencial experimental de salida simple resulta:
+\begin{equation}
+  A_{vd,\mathrm{exp}} = \frac{v_o}{v_{in}} = \frac{1.30\Vpp}{0.020\Vpp} = 65\text{ [veces]}
+  \label{eq:Avd_exp}
+\end{equation}
+constatándose una inversión de fase estricta de $180^\circ$ y una señal límpida sin distorsión armónica.
+
+\section{Ensayo en Modo Común (\texorpdfstring{$A_{vcm}$}{Avcm})}
+
+En la figura~\ref{crkt:ensayo_cm_esq} se representa la configuración circuital para el ensayo en modo común.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.5\textwidth]{images/ensayo_cm.png}
+  \caption{Esquema de conexionado para la medición de la ganancia en modo común.}
+  \label{crkt:ensayo_cm_esq}
+\end{figure}
+
+Se unieron las compuertas de ambos transistores excitándolas simultáneamente con una señal de modo común de
+gran amplitud $v_{icm} = 0.50\Vpp = 500\mVpp$ a $1\kHz$. En la figura~\ref{fig:osc_cm_in} se observa la señal
+de excitación ($0.2\V/\mathrm{div}$, 2.5 divisiones pico a pico), mientras que en la figura~\ref{fig:osc_cm_out}
+se aprecia la señal residual medida en el drenador de M1 ($0.2\V/\mathrm{div}$, 2.6 divisiones pico a pico):
+\begin{equation}
+  v_{icm} = 0.50\Vpp, \qquad v_o = 0.52\Vpp
+\end{equation}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{pictures/cm_vg.jpeg}
+    \caption{Excitación en modo común $v_{icm} = 0.50\Vpp$ ($1\kHz$).}
+    \label{fig:osc_cm_in}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{pictures/cm_vd.jpeg}
+    \caption{Tensión residual de salida $v_o = 0.52\Vpp$ ($1\kHz$).}
+    \label{fig:osc_cm_out}
+  \end{subfigure}
+  \caption{Oscilogramas del ensayo en modo común.}
+  \label{fig:osc_modo_cm}
+\end{figure}
+
+La ganancia en modo común experimental obtenida es:
+\begin{equation}
+  A_{vcm,\mathrm{exp}} = \frac{v_o}{v_{icm}} = \frac{0.52\Vpp}{0.50\Vpp} = 1.04\text{ [veces]}
+  \label{eq:Avcm_exp}
+\end{equation}
+lo cual demuestra la atenuación de las señales en fase respecto a la ganancia diferencial.
+
+\section{Determinación Experimental del RRMC}
+
+A partir de los valores experimentales relevados, se deduce la Relación de Rechazo de Modo Común práctica:
+\begin{equation}
+  \mathrm{RRMC}_{\mathrm{exp}} = \frac{A_{vd,\mathrm{exp}}}{A_{vcm,\mathrm{exp}}} = \frac{65}{1.04} = 62.5\text{ [veces]}
+  \label{eq:RRMC_exp_veces}
+\end{equation}
+\begin{equation}
+  \mathrm{RRMC}_{\mathrm{exp},\unit{\decibel}} = 20 \log_{10}(62.5) \approx 35.92\unit{\decibel}
+  \label{eq:RRMC_exp_db}
+\end{equation}
+

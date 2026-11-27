@@ -1,0 +1,142 @@
+\chapter{Anexos}
+\label{chap:anexos}
+
+\section{Extracto de Hoja de Datos del Transistor MOSFET 2N7000}
+
+El dispositivo activo utilizado en la totalidad de las experiencias es el transistor MOSFET de canal N tipo
+enriquecimiento en encapsulado plástico estándar TO-92 (fabricante ON Semiconductor). En el
+Cuadro~\ref{tab:datasheet_ratings_tp6} y en el Cuadro~\ref{tab:datasheet_caract_tp6} se resumen los valores límites
+absolutos de operación y las características estáticas más relevantes.
+
+\begin{table}[!ht]
+  \centering
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{|l|c|c|c|}
+    \hline
+    \textbf{Parámetro Máximo Admisible} & \textbf{Símbolo} & \textbf{Valor Límite} & \textbf{Unidad} \\
+    \hline
+    Tensión drenador-surtidor & $V_{DSS}$ & $60$ & $\V$ \\
+    Tensión drenador-compuerta ($R_{GS} \le 1.0\Mohm$) & $V_{DGR}$ & $60$ & $\V$ \\
+    Tensión compuerta-surtidor continua & $V_{GSS}$ & $\pm 20$ & $\V$ \\
+    Corriente continua de drenador ($T_A = 25^\circ\text{C}$) & $I_D$ & $200$ & $\mA$ \\
+    Disipación total de potencia a $T_A = 25^\circ\text{C}$ & $P_D$ & $350$ & $\mW$ \\
+    Rango de temperatura de juntura operativa & $T_J$ & $-55 \text{ a } +150$ & $^\circ\text{C}$ \\
+    \hline
+  \end{tabular}
+  }
+  \caption{Límites máximos absolutos de operación del MOSFET 2N7000.}
+  \label{tab:datasheet_ratings_tp6}
+\end{table}
+
+\begin{table}[!ht]
+  \centering
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    \textbf{Característica Eléctrica} & \textbf{Símbolo} & \textbf{Mín.} & \textbf{Típ.} & \textbf{Máx.} & \textbf{Unidad} \\
+    \hline
+    Tensión umbral de compuerta ($V_{DS} = V_{GS}, I_D = 1\mA$) & $V_{GS(\mathrm{th})}$ & $0.8$ & $2.1$ & $3.0$ & $\V$ \\
+    Corriente de fuga de drenador con compuerta a masa ($V_{DS} = 48\V$) & $I_{DSS}$ & -- & -- & $1.0$ & $\uA$ \\
+    Corriente de fuga de compuerta ($V_{GS} = \pm 15\V$) & $I_{GSS}$ & -- & -- & $\pm 100$ & $\mathrm{nA}$ \\
+    Resistencia estática en encendido ($V_{GS} = 10\V, I_D = 500\mA$) & $R_{DS(\mathrm{on})}$ & -- & $1.2$ & $5.0$ & $\Omega$ \\
+    Transconductancia directa ($V_{DS} = 10\V, I_D = 200\mA$) & $g_{fs}$ & $100$ & $320$ & -- & $\mS$ \\
+    Capacitancia de entrada ($V_{DS} = 25\V, V_{GS} = 0, f = 1\MHz$) & $C_{iss}$ & -- & $20$ & $60$ & $\pF$ \\
+    \hline
+  \end{tabular}
+  }
+  \caption{Características eléctricas estáticas del transistor 2N7000.}
+  \label{tab:datasheet_caract_tp6}
+\end{table}
+
+La tensión umbral media extraída para el par seleccionado ($V_{th} \approx 1.20\V$) se sitúa holgadamente dentro del
+rango nominal del fabricante ($0.8\V$ a $3.0\V$). Asimismo, la potencia disipada en reposo por transistor es:
+\begin{equation}
+  P_D = V_{DS} \cdot I_D = 1.25\V \cdot 2.52\mA \approx 3.15\mW
+\end{equation}
+magnitud que representa menos del $1\%$ de la potencia máxima disipable ($350\mW$), asegurando estabilidad térmica.
+
+\section{Netlist Completo de Simulación en LTspice}
+
+A continuación se transcribe el netlist circuital correspondiente al archivo de simulación
+\texttt{sim/ej\_Amp.SurtidorComun1.asc}:
+
+\begin{lstlisting}[style=ltspice, caption={Netlist del amplificador diferencial implementado en LTspice.}, label={list:netlist_diferencial_ltspice}]
+* Amplificador Diferencial con Par MOSFET 2N7000
+* Archivo: sim/ej_Amp.SurtidorComun1.asc
+R1 VDD n001 6K
+R2 VDD n002 6K
+R3 n005 VSS 2.7K
+V1 VDD 0 15
+V2 0 VSS 15
+R4 n003 0 470K
+R5 n004 0 470K
+V3 n003 0 SINE(0 50m 100K)
+V4 n004 0 SINE(0 50m 100k)
+Xm1 n001 n003 n005 2n7000
+Xm2 n002 n004 n005 2n7000
+
+* Subcircuito del transistor 2N7000 con parametros del par Q4-Q6
+.SUBCKT 2N7000 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM NMOS LEVEL=1 IS=1e-32 VTO=1.19712 LAMBDA=0 KP=0.14666027
++ CGSO=1.79115e-07 CGDO=1.0724e-11
+RS 8 3 1u
+D1 3 1 MD
+.MODEL MD D IS=2.71011e-10 RS=0.0140826 N=1.5 BV=60 IBV=1e-05
++ EG=1.16084 XTI=3.00131 TT=0 CJO=3.41211e-11 VJ=4.67429 M=0.899864
+RDS 3 1 2.4e+11
+RD 9 1 0.0001
+RG 2 7 2.18034
+D2 4 5 MD1
+.MODEL MD1 D IS=1e-32 N=50 CJO=7.93181e-11 VJ=0.643298 M=0.9
+D3 0 5 MD2
+.MODEL MD2 D IS=1e-10 N=0.400165 RS=3.00002e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 1.58786e-10
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 0 6 MD3
+.MODEL MD3 D IS=1e-10 N=0.400165
+.ENDS 2N7000
+
+.op
+.backanno
+.end
+\end{lstlisting}
+
+\section{Planilla de Registro de Mediciones de Banco}
+
+En el Cuadro~\ref{tab:planilla_cruda_tp6} se transcriben los registros primarios obtenidos en el banco de ensayo.
+
+\begin{table}[!ht]
+  \centering
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{|l|c|c|l|}
+    \hline
+    \textbf{Registro / Parámetro de Banco} & \textbf{Valor} & \textbf{Unidad} & \textbf{Observaciones de Laboratorio} \\
+    \hline
+    Tensión positiva de alimentación $V_{DD}$ & $+15.13$ & $\V$ & Fuente regulada dual con multímetro digital \\
+    Tensión negativa de alimentación $V_{SS}$ & $-15.04$ & $\V$ & Fuente regulada dual con multímetro digital \\
+    Tensión en compuerta 1 respecto a masa $V_{G1}$ & $0.00$ & $\V$ & Medida en bornes de $R_{G1}$ \\
+    Tensión en compuerta 2 respecto a masa $V_{G2}$ & $0.00$ & $\V$ & Medida en bornes de $R_{G2}$ \\
+    Tensión en nodo común de surtidores $V_S$ & $-1.39$ & $\V$ & Medida directa respecto a masa \\
+    Tensión de reposo en drenador 1 $V_{D1}$ & $+0.27$ & $\V$ & Medida directa respecto a masa \\
+    Tensión de reposo en drenador 2 $V_{D2}$ & $-0.21$ & $\V$ & Medida directa respecto a masa (figura~\ref{fig:foto_medicion_vd2}) \\
+    Tensión de entrada en modo diferencial $v_{in}$ & $20$ & $\mVpp$ & Inyectada en compuerta 1 ($1\kHz$) con compuerta 2 a masa \\
+    Tensión de salida en modo diferencial $v_{o}$ & $1.30$ & $\Vpp$ & Medida en drenador 1 con osciloscopio ($0.5\V/\mathrm{div}$) \\
+    Ganancia de tensión en modo diferencial $A_{vd}$ & $65.0$ & -- & Calculada: $v_o / v_{in} = 1.30\V / 0.020\V$ \\
+    Tensión de entrada en modo común $v_{icm}$ & $0.50$ & $\Vpp$ & Inyectada simultáneamente en ambas compuertas ($1\kHz$) \\
+    Tensión residual de salida en modo común $v_{o}$ & $0.52$ & $\Vpp$ & Medida en drenador 1 con osciloscopio ($0.2\V/\mathrm{div}$) \\
+    Ganancia de tensión en modo común $A_{vcm}$ & $1.04$ & -- & Calculada: $v_o / v_{icm} = 0.52\V / 0.50\V$ \\
+    Relación de Rechazo de Modo Común (veces) & $62.5$ & -- & Calculada: $A_{vd} / A_{vcm} = 65.0 / 1.04$ \\
+    Relación de Rechazo de Modo Común ($\unit{\decibel}$) & $35.92$ & $\unit{\decibel}$ & Calculada: $20 \log_{10}(62.5)$ \\
+    \hline
+  \end{tabular}
+  }
+  \caption{Planilla de registros de laboratorio del amplificador diferencial.}
+  \label{tab:planilla_cruda_tp6}
+\end{table}
